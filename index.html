@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élanor Beauty - Nâng niu vẻ đẹp tự nhiên</title>
+
+    <!-- Tailwind CSS CDN with clean offline fallback -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            pastel: {
+                                cream: '#F0F6FB',
+                                blush: '#D5E6F4',
+                                pink: '#B5CFE4',
+                                rose: '#C4DCEE',
+                                gold: '#266491',
+                                goldHover: '#1B496B',
+                                brown: '#3F5A73',
+                                dark: '#12263A',
+                                footer: '#162C40',
+                            }
+                        },
+                        fontFamily: {
+                            serif: ['"Playfair Display"', 'serif'],
+                            sans: ['"Inter"', 'sans-serif'],
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-cream: #F0F6FB;
+            --bg-blush: #D5E6F4;
+            --border-pink: #B5CFE4;
+            --accent-gold: #266491;
+            --accent-hover: #1B496B;
+            --text-brown: #3F5A73;
+            --text-dark: #12263A;
+            --footer-bg: #162C40;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-blush); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-hover); }
+        .cart-drawer { transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        .modal-fade { transition: opacity 0.25s ease-in-out, visibility 0.25s ease-in-out; }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-enter { animation: slideInRight 0.3s ease forwards; }
+        .soft-shadow { box-shadow: 0 12px 32px -10px rgba(22, 44, 64, 0.14); }
+
+        .receipt-sheet {
+            max-width: 340px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            color: #12263A;
+            padding: 14px 12px;
+            border: 1px solid #B5CFE4;
+            border-radius: 12px;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            width: 100%;
+            gap: 8px;
+        }
+
+        @media print {
+            @page { size: 80mm auto; margin: 4mm; }
+            body * { visibility: hidden !important; }
+            #invoice-print-area, #invoice-print-area * { visibility: visible !important; }
+            #invoice-print-area {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-pastel-cream text-pastel-brown font-sans antialiased selection:bg-pastel-pink selection:text-pastel-dark">
+
+    <!-- ==========================================================
+         VIEW 1: #storefront-page (Customer Storefront)
+    =========================================================== -->
+    <div id="storefront-page">
+        <header id="navbar" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-pastel-pink/70">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20 gap-2 min-w-0">
+                    <a href="#home" class="flex items-center space-x-2 group shrink-0 whitespace-nowrap">
+                        <span class="w-9 h-9 rounded-full bg-pastel-blush flex items-center justify-center border border-pastel-gold/30 group-hover:scale-105 transition-transform shadow-sm shrink-0">
+                            <svg class="w-5 h-5 text-pastel-gold" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="M16 3C16 3 6.5 13.2 6.5 20C6.5 25.2467 10.7533 29.5 16 29.5C21.2467 29.5 25.5 25.2467 25.5 20C25.5 13.2 16 3 16 3Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M16 25.5C16 19.5 19.2 15.2 22.8 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M16 25.5C16 21 13 17.5 9.8 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-pastel-dark leading-none">Élanor</span>
+                            <span class="text-[9px] tracking-[0.18em] text-pastel-gold font-semibold uppercase mt-0.5">Beauty &amp; Care</span>
+                        </div>
+                    </a>
+
+                    <div class="flex items-center gap-2 lg:gap-5 shrink-0 min-w-0">
+                        <nav class="hidden md:flex items-center gap-4 lg:gap-5 shrink-0">
+                            <a href="#products" class="text-sm font-medium text-pastel-dark hover:text-pastel-gold transition-colors whitespace-nowrap shrink-0">Sản phẩm</a>
+                            <a href="#skincare-tool" class="text-sm font-medium text-pastel-dark hover:text-pastel-gold transition-colors whitespace-nowrap shrink-0">Chu trình Skincare</a>
+                            <a href="#blog" class="text-sm font-medium text-pastel-dark hover:text-pastel-gold transition-colors whitespace-nowrap shrink-0">Góc Làm Đẹp</a>
+                            <a href="#contact" class="text-sm font-medium text-pastel-dark hover:text-pastel-gold transition-colors whitespace-nowrap shrink-0">Liên hệ</a>
+                        </nav>
+
+                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
+                            <button id="header-login-btn" type="button" onclick="openCustomerAuthModal('login')" class="px-3.5 py-2 rounded-full bg-pastel-blush hover:bg-pastel-rose text-pastel-dark text-xs sm:text-sm font-semibold border border-pastel-pink transition-colors whitespace-nowrap shrink-0">
+                                Đăng nhập
+                            </button>
+
+                            <span id="header-customer-name" class="hidden max-w-[90px] truncate px-2.5 py-1.5 rounded-full bg-pastel-blush text-pastel-dark text-xs font-semibold border border-pastel-pink shrink-0" title=""></span>
+
+                            <button id="header-my-orders-btn" type="button" onclick="openMyOrdersModal()" class="hidden px-2.5 py-2 rounded-full bg-white hover:bg-pastel-blush text-pastel-gold border border-pastel-pink text-xs font-semibold transition-colors whitespace-nowrap shrink-0">
+                                Đơn hàng
+                            </button>
+
+                            <button id="header-cart-btn" type="button" onclick="toggleCart(true)" class="hidden relative px-3 py-2 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white transition-all flex items-center gap-1.5 shadow-md whitespace-nowrap shrink-0" aria-label="Mở giỏ hàng">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                                </svg>
+                                <span class="text-xs font-medium hidden sm:inline">Giỏ hàng</span>
+                                <span id="cart-count" class="min-w-[18px] h-[18px] px-1 rounded-full bg-white text-pastel-gold text-[10px] font-bold flex items-center justify-center">0</span>
+                            </button>
+
+                            <button id="header-logout-btn" type="button" onclick="logoutCustomer()" class="hidden px-2.5 py-2 rounded-full bg-white hover:bg-red-50 text-red-600 border border-pastel-pink text-xs font-semibold transition-colors whitespace-nowrap shrink-0">
+                                Đăng xuất
+                            </button>
+
+                            <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-pastel-dark hover:bg-pastel-blush transition-colors shrink-0" aria-label="Menu">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-pastel-pink/60 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+                <a href="#products" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-pastel-dark hover:bg-pastel-blush">Sản phẩm</a>
+                <a href="#skincare-tool" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-pastel-dark hover:bg-pastel-blush">Chu trình Skincare</a>
+                <a href="#blog" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-pastel-dark hover:bg-pastel-blush">Góc Làm Đẹp</a>
+                <a href="#contact" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-pastel-dark hover:bg-pastel-blush">Liên hệ</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero -->
+            <section id="home" class="relative overflow-hidden bg-gradient-to-br from-pastel-blush via-pastel-cream to-white py-16 sm:py-24">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-pastel-rose/60 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-pastel-gold/10 blur-3xl"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-white/90 border border-pastel-pink text-pastel-gold text-xs font-semibold tracking-widest uppercase shadow-sm">
+                                Bộ sưu tập mùa lễ hội 2026
+                            </span>
+                            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-pastel-dark leading-tight">
+                                Đánh thức vẻ đẹp <br class="hidden sm:block">
+                                <span class="italic text-pastel-gold font-normal">tự nhiên</span> của bạn
+                            </h1>
+                            <p class="text-base sm:text-lg text-pastel-brown max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Khám phá dòng mỹ phẩm thuần chay, lành tính từ thiên nhiên được thiết kế riêng cho làn da phụ nữ Việt. Nâng niu làn da mỗi ngày với sự dịu nhẹ và tinh tế từ Élanor Beauty.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <a href="#products" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-pastel-gold text-white font-medium text-sm tracking-wide hover:bg-pastel-goldHover transition-all shadow-md text-center">
+                                    Khám phá ngay
+                                </a>
+                                <a href="#skincare-tool" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-pastel-dark border border-pastel-pink hover:border-pastel-gold font-medium text-sm tracking-wide transition-all text-center">
+                                    Tư vấn loại da miễn phí
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6 relative">
+                            <div class="relative mx-auto max-w-md lg:max-w-lg">
+                                <div class="aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-pastel-blush">
+                                    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80"
+                                         alt="Mỹ phẩm Élanor Beauty"
+                                         onerror="this.src='https://placehold.co/600x750/D5E6F4/12263A?text=Elanor+Beauty'"
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Catalog -->
+            <section id="products" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                        <span class="text-pastel-gold text-xs font-semibold tracking-[0.2em] uppercase">Bộ sưu tập</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pastel-dark">Sản phẩm nổi bật</h2>
+                        <p class="text-pastel-brown text-sm sm:text-base">Vui lòng đăng nhập tài khoản khách hàng để thêm sản phẩm vào giỏ hàng và đặt mua.</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 mb-12" id="category-filters">
+                        <button type="button" data-category="all" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-gold text-white shadow-md">Tất cả</button>
+                        <button type="button" data-category="skincare" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-blush text-pastel-dark hover:bg-pastel-rose">Chăm sóc da</button>
+                        <button type="button" data-category="makeup" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-blush text-pastel-dark hover:bg-pastel-rose">Trang điểm</button>
+                        <button type="button" data-category="haircare" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-blush text-pastel-dark hover:bg-pastel-rose">Dưỡng tóc</button>
+                    </div>
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8"></div>
+                </div>
+            </section>
+
+            <!-- Skincare Recommender -->
+            <section id="skincare-tool" class="py-20 bg-pastel-blush/60 border-y border-pastel-pink">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-[2rem] p-6 sm:p-10 lg:p-12 soft-shadow border border-pastel-pink">
+                        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-pastel-blush text-pastel-gold text-xs font-semibold tracking-wider uppercase">Tiện ích thông minh</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pastel-dark">Gợi ý chu trình Skincare nhanh</h2>
+                            <p class="text-pastel-brown text-sm sm:text-base">Chọn loại da để xem phác đồ chăm sóc da sáng &amp; tối.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10" id="skin-type-buttons">
+                            <button type="button" data-skin="oily" class="skin-btn group overflow-hidden rounded-2xl border-2 border-pastel-pink bg-pastel-cream hover:border-pastel-gold hover:-translate-y-2 shadow-lg transition-all duration-300 text-left">
+                                <div class="aspect-[4/3] w-full overflow-hidden bg-pastel-blush">
+                                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" alt="Da dầu" onerror="this.src='https://placehold.co/400x300/D5E6F4/12263A?text=Da+dau'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-4">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-pastel-gold">Loại 01</div>
+                                    <div class="font-serif font-bold text-base text-pastel-dark mt-0.5">Da dầu</div>
+                                    <div class="text-xs text-pastel-brown mt-0.5">Bóng nhờn, dễ mụn</div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-skin="dry" class="skin-btn group overflow-hidden rounded-2xl border-2 border-pastel-pink bg-pastel-cream hover:border-pastel-gold hover:-translate-y-2 shadow-lg transition-all duration-300 text-left">
+                                <div class="aspect-[4/3] w-full overflow-hidden bg-pastel-blush">
+                                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=500&q=80" alt="Da khô" onerror="this.src='https://placehold.co/400x300/D5E6F4/12263A?text=Da+kho'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-4">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-pastel-gold">Loại 02</div>
+                                    <div class="font-serif font-bold text-base text-pastel-dark mt-0.5">Da khô</div>
+                                    <div class="text-xs text-pastel-brown mt-0.5">Căng rát, bong tróc</div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-skin="combination" class="skin-btn group overflow-hidden rounded-2xl border-2 border-pastel-pink bg-pastel-cream hover:border-pastel-gold hover:-translate-y-2 shadow-lg transition-all duration-300 text-left">
+                                <div class="aspect-[4/3] w-full overflow-hidden bg-pastel-blush">
+                                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=500&q=80" alt="Da hỗn hợp" onerror="this.src='https://placehold.co/400x300/D5E6F4/12263A?text=Hon+hop'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-4">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-pastel-gold">Loại 03</div>
+                                    <div class="font-serif font-bold text-base text-pastel-dark mt-0.5">Da hỗn hợp</div>
+                                    <div class="text-xs text-pastel-brown mt-0.5">Vùng T dầu, má khô</div>
+                                </div>
+                            </button>
+
+                            <button type="button" data-skin="sensitive" class="skin-btn group overflow-hidden rounded-2xl border-2 border-pastel-pink bg-pastel-cream hover:border-pastel-gold hover:-translate-y-2 shadow-lg transition-all duration-300 text-left">
+                                <div class="aspect-[4/3] w-full overflow-hidden bg-pastel-blush">
+                                    <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=500&q=80" alt="Da nhạy cảm" onerror="this.src='https://placehold.co/400x300/D5E6F4/12263A?text=Nhay+cam'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-4">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-pastel-gold">Loại 04</div>
+                                    <div class="font-serif font-bold text-base text-pastel-dark mt-0.5">Da nhạy cảm</div>
+                                    <div class="text-xs text-pastel-brown mt-0.5">Dễ đỏ, kích ứng</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div id="routine-result" class="bg-pastel-cream rounded-2xl p-6 sm:p-8 border border-pastel-pink"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Góc Làm Đẹp -->
+            <section id="blog" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                        <div class="space-y-2">
+                            <span class="text-pastel-gold text-xs font-semibold tracking-[0.2em] uppercase">Cẩm nang</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pastel-dark">Góc Làm Đẹp</h2>
+                            <p class="text-pastel-brown text-sm sm:text-base">Lướt ngang để xem 6 bài viết. Bấm vào từng bài để đọc chi tiết.</p>
+                        </div>
+                        <div class="hidden sm:flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="scrollBlog(-1)" class="w-10 h-10 rounded-full bg-pastel-blush hover:bg-pastel-gold hover:text-white text-pastel-dark transition-colors flex items-center justify-center font-bold">←</button>
+                            <button type="button" onclick="scrollBlog(1)" class="w-10 h-10 rounded-full bg-pastel-blush hover:bg-pastel-gold hover:text-white text-pastel-dark transition-colors flex items-center justify-center font-bold">→</button>
+                        </div>
+                    </div>
+                    <div id="blog-grid" class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth"></div>
+                </div>
+            </section>
+
+            <!-- Contact Form 1:1 -->
+            <section id="contact" class="py-20 bg-gradient-to-b from-pastel-cream to-pastel-blush/70 border-t border-pastel-pink">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5 space-y-6">
+                            <span class="text-pastel-gold text-xs font-semibold tracking-[0.2em] uppercase">Kết nối với chúng tôi</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pastel-dark">Đăng ký tư vấn <br>chăm sóc da 1:1</h2>
+                            <p class="text-pastel-brown leading-relaxed">
+                                Mọi yêu cầu tư vấn sẽ được gửi trực tiếp vào Staff Portal của Élanor để đội ngũ chuyên viên phản hồi bạn sớm nhất.
+                            </p>
+                            <div class="space-y-3 pt-2 text-sm">
+                                <p><strong class="text-pastel-dark">Địa chỉ:</strong> 144 Xuân Thủy, Cầu Giấy, Hà Nội</p>
+                                <p><strong class="text-pastel-dark">Điện thoại:</strong> 0000 000 000 (Đang cập nhật)</p>
+                                <p><strong class="text-pastel-dark">Email:</strong> contact@elanorbeauty.vn</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" class="bg-white rounded-[2rem] p-6 sm:p-10 soft-shadow border border-pastel-pink space-y-5" novalidate>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="contact-name" class="block text-sm font-medium text-pastel-dark mb-1.5">Họ và tên</label>
+                                        <input type="text" id="contact-name" placeholder="Nguyễn Thu Hà" class="w-full px-4 py-3 rounded-xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:border-pastel-gold text-sm text-pastel-dark">
+                                    </div>
+                                    <div>
+                                        <label for="contact-contact" class="block text-sm font-medium text-pastel-dark mb-1.5">Email hoặc Số điện thoại</label>
+                                        <input type="text" id="contact-contact" placeholder="thuha@example.vn" class="w-full px-4 py-3 rounded-xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:border-pastel-gold text-sm text-pastel-dark">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="contact-skin" class="block text-sm font-medium text-pastel-dark mb-1.5">Loại da</label>
+                                        <select id="contact-skin" class="w-full px-4 py-3 rounded-xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:border-pastel-gold text-sm text-pastel-dark">
+                                            <option value="Da thường">Da thường</option>
+                                            <option value="Da dầu">Da dầu</option>
+                                            <option value="Da khô">Da khô</option>
+                                            <option value="Da hỗn hợp">Da hỗn hợp</option>
+                                            <option value="Da nhạy cảm">Da nhạy cảm</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="contact-topic" class="block text-sm font-medium text-pastel-dark mb-1.5">Chủ đề tư vấn</label>
+                                        <input type="text" id="contact-topic" placeholder="Phục hồi da, chọn kem chống nắng..." class="w-full px-4 py-3 rounded-xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:border-pastel-gold text-sm text-pastel-dark">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="contact-message" class="block text-sm font-medium text-pastel-dark mb-1.5">Nội dung cần hỗ trợ</label>
+                                    <textarea id="contact-message" rows="4" placeholder="Chia sẻ tình trạng da hoặc câu hỏi của bạn..." class="w-full px-4 py-3 rounded-xl bg-pastel-cream border border-pastel-pink focus:outline-none focus:border-pastel-gold text-sm text-pastel-dark"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3.5 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white font-semibold text-sm transition-colors shadow-md">
+                                    Gửi yêu cầu tư vấn
+                                </button>
+                                <div id="contact-status" class="hidden text-xs font-medium text-pastel-dark bg-pastel-blush border border-pastel-pink rounded-xl px-4 py-3"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer (3 columns) -->
+        <footer class="bg-pastel-footer text-pastel-blush pt-16 pb-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                    <div class="space-y-4">
+                        <div class="font-serif text-2xl font-bold text-white tracking-wider">Élanor <span class="text-pastel-pink font-normal italic">Beauty</span></div>
+                        <p class="text-sm text-pastel-blush/80 leading-relaxed max-w-sm">
+                            Thương hiệu mỹ phẩm thuần chay lành tính, đồng hành cùng vẻ đẹp tự nhiên và bền vững của phụ nữ Việt.
+                        </p>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Điều hướng</h3>
+                        <ul class="space-y-2 text-sm text-pastel-blush/80">
+                            <li><a href="#products" class="hover:text-white transition-colors">Sản phẩm nổi bật</a></li>
+                            <li><a href="#skincare-tool" class="hover:text-white transition-colors">Gợi ý chu trình Skincare</a></li>
+                            <li><a href="#blog" class="hover:text-white transition-colors">Góc Làm Đẹp</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Đăng ký tư vấn 1:1</a></li>
+                            <li class="pt-1">
+                                <button type="button" onclick="openStaffLogin()" class="hover:text-white text-pastel-pink font-medium transition-colors text-left">
+                                    Staff Portal
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Liên hệ</h3>
+                        <ul class="space-y-2 text-sm text-pastel-blush/80">
+                            <li>144 Xuân Thủy, Cầu Giấy, Hà Nội</li>
+                            <li>0000 000 000 (Đang cập nhật)</li>
+                            <li><a href="mailto:contact@elanorbeauty.vn" class="hover:text-white transition-colors">contact@elanorbeauty.vn</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-pastel-blush/60">
+                    <p>© 2026 Élanor Beauty &amp; Care. Bảo lưu mọi quyền.</p>
+                    <p>VCB 102845678999 — PHAM MINH PHU</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cart Drawer -->
+        <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-pastel-dark/45 backdrop-blur-xs hidden"></div>
+        <aside id="cart-drawer" class="cart-drawer fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-pastel-pink flex flex-col translate-x-full">
+            <div class="px-6 py-5 border-b border-pastel-pink flex items-center justify-between bg-pastel-cream">
+                <h3 class="font-serif text-xl font-bold text-pastel-dark">Giỏ hàng của bạn</h3>
+                <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white border border-pastel-pink text-pastel-dark hover:bg-pastel-blush font-bold">✕</button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+            <div class="p-6 border-t border-pastel-pink bg-pastel-cream space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-pastel-brown font-medium">Tạm tính</span>
+                    <span id="cart-subtotal" class="text-lg font-bold text-pastel-dark">0đ</span>
+                </div>
+                <button type="button" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white font-semibold text-sm shadow-md transition-colors">
+                    Tiến hành thanh toán
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==========================================================
+         VIEW 2: #staff-portal-page (Separate Staff Portal)
+    =========================================================== -->
+    <div id="staff-portal-page" class="hidden min-h-screen bg-pastel-cream">
+        <header class="sticky top-0 z-40 bg-pastel-footer text-white border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-serif text-xl font-bold tracking-wide whitespace-nowrap">Élanor Staff Portal</span>
+                    <span id="staff-badge" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-white/15 text-pastel-blush text-xs font-semibold truncate"></span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="backToStorefront()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold whitespace-nowrap">
+                        Về trang khách hàng
+                    </button>
+                    <button type="button" onclick="logoutStaff()" class="px-4 py-2 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white text-xs sm:text-sm font-semibold whitespace-nowrap">
+                        Đăng xuất
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+            <div class="flex flex-wrap gap-2 border-b border-pastel-pink pb-3">
+                <button type="button" data-portal-tab="orders" onclick="switchStaffTab('orders')" class="portal-tab px-4 py-2 rounded-full text-sm font-semibold bg-pastel-gold text-white">Đơn hàng &amp; KPI</button>
+                <button type="button" data-portal-tab="contacts" onclick="switchStaffTab('contacts')" class="portal-tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-pastel-dark border border-pastel-pink">Tư vấn 1:1</button>
+                <button type="button" data-portal-tab="promos" onclick="switchStaffTab('promos')" class="portal-tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-pastel-dark border border-pastel-pink">Mã giảm giá</button>
+                <button type="button" id="portal-accounts-tab" data-portal-tab="accounts" onclick="switchStaffTab('accounts')" class="portal-tab hidden px-4 py-2 rounded-full text-sm font-semibold bg-white text-pastel-dark border border-pastel-pink">Quản lý tài khoản</button>
+            </div>
+
+            <section id="portal-panel-orders" class="space-y-6">
+                <div id="portal-kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                <div id="portal-orders-list" class="space-y-4"></div>
+            </section>
+
+            <section id="portal-panel-contacts" class="hidden space-y-4">
+                <div id="portal-contacts-list" class="space-y-3"></div>
+            </section>
+
+            <section id="portal-panel-promos" class="hidden space-y-6">
+                <div id="master-promo-box" class="hidden bg-white rounded-2xl p-6 border border-pastel-pink soft-shadow">
+                    <h3 class="font-serif text-lg font-bold text-pastel-dark mb-4">Tạo mã giảm giá (Quản lý tổng)</h3>
+                    <form onsubmit="createPromo(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input id="promo-code" required placeholder="Mã (VD: ELANOR15)" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm uppercase">
+                        <input id="promo-percent" required type="number" min="1" max="90" placeholder="% Giảm (VD: 15)" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <select id="promo-audience" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                            <option value="customer">Khách hàng (không mật khẩu)</option>
+                            <option value="staff">Nhân viên (mật khẩu TK, 1 lần/NV)</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-pastel-gold hover:bg-pastel-goldHover text-white text-sm font-semibold">Lưu mã</button>
+                    </form>
+                </div>
+                <div id="portal-promos-list" class="space-y-3"></div>
+            </section>
+
+            <section id="portal-panel-accounts" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 border border-pastel-pink soft-shadow">
+                    <h3 class="font-serif text-lg font-bold text-pastel-dark mb-4">Tạo tài khoản nhân viên / quản lý</h3>
+                    <form onsubmit="createStaffAccount(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                        <input id="acc-fullname" required placeholder="Họ và tên" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <input id="acc-username" required placeholder="Tên đăng nhập" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <input id="acc-password" required type="password" placeholder="Mật khẩu" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <select id="acc-role" class="px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                            <option value="staff">Nhân viên</option>
+                            <option value="master">Quản lý tổng</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-pastel-footer hover:bg-pastel-dark text-white text-sm font-semibold">Tạo tài khoản</button>
+                    </form>
+                </div>
+                <div id="portal-accounts-list" class="space-y-3"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==========================================================
+         SHARED MODAL & TOAST & PRINT AREA
+    =========================================================== -->
+    <div id="app-modal" class="modal-fade fixed inset-0 z-50 hidden items-center justify-center bg-pastel-dark/55 backdrop-blur-xs p-4">
+        <div class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-pastel-pink shadow-2xl p-6">
+            <div class="flex items-center justify-between border-b border-pastel-pink/60 pb-3 mb-4">
+                <h3 id="app-modal-title" class="font-serif text-xl font-bold text-pastel-dark"></h3>
+                <button type="button" onclick="closeAppModal()" class="w-9 h-9 rounded-full bg-pastel-cream hover:bg-pastel-blush text-pastel-dark font-bold">✕</button>
+            </div>
+            <div id="app-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[90] space-y-2"></div>
+    <div id="invoice-print-area" class="hidden"></div>
+
+    <script>
+        const KEYS = {
+            customers: 'elanor_customers_v1',
+            sessionCustomer: 'elanor_session_customer_v1',
+            staffAccounts: 'elanor_staff_accounts_v1',
+            sessionStaff: 'elanor_session_staff_v1',
+            orders: 'elanor_orders_v1',
+            contacts: 'elanor_contacts_v1',
+            promos: 'elanor_promos_v1',
+            cart: 'elanor_cart_v1'
+        };
+
+        const PRODUCTS = [
+            { id: 'p1', name: 'Élanor Dew Cleanser 150ml', category: 'skincare', price: 320000, img: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80' },
+            { id: 'p2', name: 'Élanor B5 Barrier Serum 30ml', category: 'skincare', price: 540000, img: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80' },
+            { id: 'p3', name: 'Élanor Velvet Lip Tint', category: 'makeup', price: 290000, img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=80' },
+            { id: 'p4', name: 'Élanor Silk Hair Oil 100ml', category: 'haircare', price: 410000, img: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        const ROUTINES = {
+            oily: { label: 'Da dầu', morning: 'Sữa rửa mặt tạo bọt dịu nhẹ → Toner BHA 1% → Serum Niacinamide → Kem chống nắng kiềm dầu.', evening: 'Tẩy trang dầu → Sữa rửa mặt → Serum cân bằng → Gel dưỡng ẩm.' },
+            dry: { label: 'Da khô', morning: 'Sữa rửa mặt không bọt → Essence cấp ẩm → Serum B5 → Kem dưỡng Ceramide → SPF50.', evening: 'Tẩy trang sữa → Sữa rửa mặt → Serum HA + B5 → Kem khóa ẩm đậm đặc.' },
+            combination: { label: 'Da hỗn hợp', morning: 'Sữa rửa mặt pH 5.5 → Toner cân bằng → Serum B5 → Kem chống nắng mỏng nhẹ.', evening: 'Tẩy trang → Sữa rửa mặt → Treatment vùng chữ T → Dưỡng ẩm toàn mặt.' },
+            sensitive: { label: 'Da nhạy cảm', morning: 'Nước muối/Sữa rửa mặt siêu dịu → Serum làm dịu → Kem phục hồi → SPF khoáng.', evening: 'Tẩy trang dịu nhẹ → Làm sạch → Kem phục hồi hàng rào bảo vệ da.' }
+        };
+
+        const BLOG_POSTS = [
+            { title: 'Quy tắc 60 giây rửa mặt dịu nhẹ', excerpt: 'Làm sạch đủ thời gian nhưng không chà xát mạnh để giữ lớp màng ẩm tự nhiên.', body: 'Rửa mặt trong khoảng 60 giây với đầu ngón tay giúp nhũ hóa kem chống nắng và bụi mịn hiệu quả mà không làm mỏng biểu bì.' },
+            { title: 'Phối hợp B5 và Kem chống nắng ban ngày', excerpt: 'Bộ đôi lý tưởng giúp da căng bóng, hạn chế xỉn màu sau nhiều giờ.', body: 'Thoa serum B5 đợi ráo khoảng 1–2 phút trước khi thoa kem chống nắng SPF50 giúp lớp nền mịn và giảm kích ứng nhiệt.' },
+            { title: 'Phục hồi da sau liệu trình peel nhẹ', excerpt: 'Tối giản chu trình 3 bước trong 5 ngày đầu để da ổn định.', body: 'Tạm ngưng AHA/BHA/Retinol, tập trung làm sạch dịu nhẹ, cấp nước B5 và chống nắng che chắn kỹ.' },
+            { title: 'Cách chọn son tint không làm khô môi', excerpt: 'Ưu tiên chiết xuất dầu thực vật và dưỡng ẩm lớp nền trước khi tô.', body: 'Dưỡng môi 10 phút trước khi trang điểm giúp màu son lên chuẩn và không lộ vân môi.' },
+            { title: 'Dưỡng tóc bóng mượt không bết dính', excerpt: 'Chỉ thoa dầu dưỡng ở phần thân và ngọn tóc khi tóc còn hơi ẩm.', body: 'Tránh thoa trực tiếp lên da đầu để giữ độ phồng tự nhiên và hạn chế bít tắc chân tóc.' },
+            { title: 'Bảo quản mỹ phẩm trong thời tiết nồm ẩm', excerpt: 'Đặt sản phẩm ở nơi thoáng mát, tránh ánh nắng trực tiếp.', body: 'Luôn đóng chặt nắp sau khi dùng và dùng muỗng lấy kem để hạn chế vi khuẩn.' }
+        ];
+
+        function load(key, fallback) {
+            try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+        }
+        function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+        function norm(v) { return String(v || '').trim().toLowerCase(); }
+        function vnd(n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast-enter px-4 py-3 rounded-2xl bg-pastel-footer text-white text-xs sm:text-sm font-medium shadow-xl border border-white/15';
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2800);
+        }
+
+        function seedData() {
+            const staff = load(KEYS.staffAccounts, null);
+            if (!Array.isArray(staff) || !staff.length) {
+                save(KEYS.staffAccounts, [
+                    { id: 'master-1', fullName: 'Phạm Minh Phú', username: 'Phạm Minh Phú', password: 'n3cntt', role: 'master', active: true }
+                ]);
+            }
+            const promos = load(KEYS.promos, null);
+            if (!Array.isArray(promos) || !promos.length) {
+                save(KEYS.promos, [
+                    { id: 'pr-1', code: 'ELANOR10', percent: 10, audience: 'customer', usedBy: [] },
+                    { id: 'pr-2', code: 'NV15', percent: 15, audience: 'staff', usedBy: [] }
+                ]);
+            }
+            if (!Array.isArray(load(KEYS.customers, null))) save(KEYS.customers, []);
+            if (!Array.isArray(load(KEYS.orders, null))) save(KEYS.orders, []);
+            if (!Array.isArray(load(KEYS.contacts, null))) save(KEYS.contacts, []);
+            if (!Array.isArray(load(KEYS.cart, null))) save(KEYS.cart, []);
+        }
+
+        function getCustomer() { return load(KEYS.sessionCustomer, null); }
+        function getStaff() { return load(KEYS.sessionStaff, null); }
+
+        function openAppModal(title, html) {
+            document.getElementById('app-modal-title').textContent = title;
+            document.getElementById('app-modal-body').innerHTML = html;
+            const m = document.getElementById('app-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeAppModal() {
+            const m = document.getElementById('app-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleMobileMenu(force) {
+            const el = document.getElementById('mobile-menu');
+            if (typeof force === 'boolean') el.classList.toggle('hidden', !force);
+            else el.classList.toggle('hidden');
+        }
+
+        function updateHeaderUI() {
+            const cust = getCustomer();
+            const loginBtn = document.getElementById('header-login-btn');
+            const nameBadge = document.getElementById('header-customer-name');
+            const ordersBtn = document.getElementById('header-my-orders-btn');
+            const cartBtn = document.getElementById('header-cart-btn');
+            const logoutBtn = document.getElementById('header-logout-btn');
+
+            if (cust) {
+                loginBtn.classList.add('hidden');
+                nameBadge.textContent = cust.name;
+                nameBadge.title = cust.name;
+                nameBadge.classList.remove('hidden');
+                ordersBtn.classList.remove('hidden');
+                cartBtn.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+            } else {
+                loginBtn.classList.remove('hidden');
+                nameBadge.classList.add('hidden');
+                ordersBtn.classList.add('hidden');
+                cartBtn.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+
+            const cart = load(KEYS.cart, []);
+            document.getElementById('cart-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+        }
+
+        let activeCategory = 'all';
+        function renderProducts() {
+            const list = activeCategory === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
+            document.getElementById('product-grid').innerHTML = list.map(p => `
+                <div class="rounded-3xl bg-pastel-cream border border-pastel-pink p-4 flex flex-col soft-shadow">
+                    <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300/D5E6F4/12263A?text=Elanor'" class="h-52 w-full rounded-2xl object-cover bg-pastel-blush">
+                    <h3 class="mt-4 font-serif font-bold text-pastel-dark text-base">${p.name}</h3>
+                    <p class="mt-1 text-sm font-bold text-pastel-gold">${vnd(p.price)}</p>
+                    <button type="button" onclick="addToCart('${p.id}')" class="mt-auto pt-4">
+                        <span class="block w-full py-2.5 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white text-xs font-semibold transition-colors">Thêm vào giỏ hàng</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function setupCategoryFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.category;
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.className = b.dataset.category === activeCategory
+                            ? 'filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-gold text-white shadow-md'
+                            : 'filter-btn px-6 py-2.5 rounded-full text-sm font-medium transition-all bg-pastel-blush text-pastel-dark hover:bg-pastel-rose';
+                    });
+                    renderProducts();
+                });
+            });
+        }
+
+        function renderRoutine(skinKey) {
+            const r = ROUTINES[skinKey] || ROUTINES.oily;
+            document.getElementById('routine-result').innerHTML = `
+                <h3 class="font-serif text-xl font-bold text-pastel-dark mb-3">Chu trình gợi ý cho ${r.label}</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="rounded-2xl bg-white p-4 border border-pastel-pink">
+                        <div class="font-bold text-pastel-gold mb-1">Buổi sáng</div>
+                        <p class="text-pastel-dark">${r.morning}</p>
+                    </div>
+                    <div class="rounded-2xl bg-white p-4 border border-pastel-pink">
+                        <div class="font-bold text-pastel-gold mb-1">Buổi tối</div>
+                        <p class="text-pastel-dark">${r.evening}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupSkinButtons() {
+            document.querySelectorAll('.skin-btn').forEach(btn => {
+                btn.addEventListener('click', () => renderRoutine(btn.dataset.skin));
+            });
+            renderRoutine('oily');
+        }
+
+        function renderBlog() {
+            document.getElementById('blog-grid').innerHTML = BLOG_POSTS.map((b, i) => `
+                <button type="button" onclick="openBlogModal(${i})" class="snap-start shrink-0 w-72 rounded-3xl bg-pastel-cream border border-pastel-pink p-5 text-left hover:border-pastel-gold transition-colors">
+                    <div class="text-xs font-bold text-pastel-gold">Bài #${i + 1}</div>
+                    <h3 class="mt-1 font-serif font-bold text-pastel-dark text-base">${b.title}</h3>
+                    <p class="mt-2 text-xs text-pastel-brown leading-relaxed">${b.excerpt}</p>
+                </button>
+            `).join('');
+        }
+        function scrollBlog(dir) {
+            document.getElementById('blog-grid').scrollBy({ left: dir * 320, behavior: 'smooth' });
+        }
+        function openBlogModal(i) {
+            const b = BLOG_POSTS[i];
+            openAppModal(b.title, `<p class="text-sm text-pastel-dark leading-relaxed">${b.body}</p>`);
+        }
+
+        function setupContactForm() {
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('contact-name').value.trim();
+                const contact = document.getElementById('contact-contact').value.trim();
+                const skin = document.getElementById('contact-skin').value;
+                const topic = document.getElementById('contact-topic').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+                if (!name || !contact || !message) return showToast('Vui lòng điền đầy đủ thông tin.');
+
+                const contacts = load(KEYS.contacts, []);
+                contacts.unshift({ id: 'CT-' + Date.now().toString().slice(-5), createdAt: new Date().toLocaleString('vi-VN'), name, contact, skin, topic, message });
+                save(KEYS.contacts, contacts);
+
+                const status = document.getElementById('contact-status');
+                status.textContent = 'Đã gửi yêu cầu tư vấn vào Staff Portal thành công.';
+                status.classList.remove('hidden');
+                e.target.reset();
+                showToast('Đã gửi yêu cầu tư vấn.');
+            });
+        }
+
+        function openCustomerAuthModal(mode = 'login') {
+            const isReg = mode === 'register';
+            openAppModal(isReg ? 'Đăng ký khách hàng' : 'Đăng nhập khách hàng', `
+                <form onsubmit="${isReg ? 'submitCustomerRegister(event)' : 'submitCustomerLogin(event)'}" class="space-y-3">
+                    ${isReg ? `
+                        <input id="c-name" required placeholder="Họ và tên" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <input id="c-phone" required placeholder="Số điện thoại" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                    ` : ''}
+                    <input id="c-email" required type="email" placeholder="Email" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                    <input id="c-pass" required type="password" placeholder="Mật khẩu" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                    <button type="submit" class="w-full py-3 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white text-sm font-semibold">${isReg ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
+                </form>
+                <button type="button" onclick="openCustomerAuthModal('${isReg ? 'login' : 'register'}')" class="mt-3 text-xs font-semibold text-pastel-gold hover:underline">
+                    ${isReg ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký'}
+                </button>
+            `);
+        }
+
+        function submitCustomerRegister(e) {
+            e.preventDefault();
+            const customers = load(KEYS.customers, []);
+            const email = norm(document.getElementById('c-email').value);
+            if (customers.some(c => norm(c.email) === email)) return showToast('Email đã tồn tại.');
+            const user = { id: 'C-' + Date.now(), name: document.getElementById('c-name').value.trim(), phone: document.getElementById('c-phone').value.trim(), email, password: document.getElementById('c-pass').value };
+            customers.push(user);
+            save(KEYS.customers, customers);
+            save(KEYS.sessionCustomer, user);
+            updateHeaderUI();
+            closeAppModal();
+            showToast('Đăng ký thành công.');
+        }
+
+        function submitCustomerLogin(e) {
+            e.preventDefault();
+            const email = norm(document.getElementById('c-email').value);
+            const pass = document.getElementById('c-pass').value;
+            const found = load(KEYS.customers, []).find(c => norm(c.email) === email && c.password === pass);
+            if (!found) return showToast('Sai email hoặc mật khẩu.');
+            save(KEYS.sessionCustomer, found);
+            updateHeaderUI();
+            closeAppModal();
+            showToast('Đăng nhập thành công.');
+        }
+
+        function logoutCustomer() {
+            localStorage.removeItem(KEYS.sessionCustomer);
+            updateHeaderUI();
+            showToast('Đã đăng xuất.');
+        }
+
+        function addToCart(pid) {
+            if (!getCustomer()) {
+                showToast('Vui lòng đăng nhập để mua hàng.');
+                return openCustomerAuthModal('login');
+            }
+            const cart = load(KEYS.cart, []);
+            const found = cart.find(i => i.id === pid);
+            if (found) found.qty += 1;
+            else cart.push({ id: pid, qty: 1 });
+            save(KEYS.cart, cart);
+            updateHeaderUI();
+            renderCart();
+            showToast('Đã thêm vào giỏ hàng.');
+        }
+
+        function toggleCart(open) {
+            const backdrop = document.getElementById('cart-backdrop');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                renderCart();
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function renderCart() {
+            const cart = load(KEYS.cart, []);
+            const box = document.getElementById('cart-items');
+            if (!cart.length) {
+                box.innerHTML = '<p class="text-sm text-pastel-brown">Giỏ hàng đang trống.</p>';
+                document.getElementById('cart-subtotal').textContent = '0đ';
+                return;
+            }
+            let subtotal = 0;
+            box.innerHTML = cart.map(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                const line = p.price * item.qty;
+                subtotal += line;
+                return `
+                    <div class="flex items-center justify-between gap-3 rounded-2xl bg-pastel-cream p-3 border border-pastel-pink">
+                        <div>
+                            <div class="text-sm font-semibold text-pastel-dark">${p.name}</div>
+                            <div class="text-xs text-pastel-brown">${vnd(p.price)} × ${item.qty}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="changeQty('${p.id}', -1)" class="w-7 h-7 rounded-full bg-white border border-pastel-pink font-bold">-</button>
+                            <button type="button" onclick="changeQty('${p.id}', 1)" class="w-7 h-7 rounded-full bg-white border border-pastel-pink font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cart-subtotal').textContent = vnd(subtotal);
+        }
+
+        function changeQty(pid, delta) {
+            let cart = load(KEYS.cart, []);
+            const item = cart.find(i => i.id === pid);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== pid);
+            save(KEYS.cart, cart);
+            updateHeaderUI();
+            renderCart();
+        }
+
+        let proofDataUrl = '';
+        function openCheckoutModal() {
+            const cust = getCustomer();
+            const cart = load(KEYS.cart, []);
+            if (!cust) return openCustomerAuthModal('login');
+            if (!cart.length) return showToast('Giỏ hàng trống.');
+            toggleCart(false);
+
+            const subtotal = cart.reduce((s, i) => s + (PRODUCTS.find(p => p.id === i.id).price * i.qty), 0);
+            const transferContent = `ELANOR ${cust.phone || cust.name}`;
+
+            openAppModal('Thanh toán chuyển khoản', `
+                <div class="space-y-4">
+                    <div class="rounded-2xl bg-pastel-cream border border-pastel-pink p-4 text-xs space-y-1">
+                        <div class="font-bold text-pastel-dark text-sm mb-1">Thông tin chuyển khoản</div>
+                        <div>Ngân hàng: <strong>Vietcombank (VCB)</strong></div>
+                        <div>Số tài khoản: <strong>102845678999</strong></div>
+                        <div>Chủ tài khoản: <strong>PHAM MINH PHU</strong></div>
+                        <div>Nội dung chuyển khoản: <strong>${transferContent}</strong></div>
+                        <div>Số tiền: <strong>${vnd(subtotal)}</strong></div>
+                    </div>
+                    <form onsubmit="submitCheckout(event, ${subtotal})" class="space-y-3">
+                        <input id="checkout-address" required placeholder="Địa chỉ giao hàng" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                        <div>
+                            <label class="block text-xs font-semibold text-pastel-dark mb-1">Ảnh chụp màn hình chuyển khoản</label>
+                            <input type="file" accept="image/*" required onchange="onProofChange(event)" class="text-xs">
+                            <img id="checkout-proof-preview" class="hidden mt-2 max-h-40 rounded-xl border border-pastel-pink object-contain">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white text-sm font-semibold">Xác nhận đặt hàng</button>
+                    </form>
+                </div>
+            `);
+        }
+
+        function onProofChange(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                proofDataUrl = reader.result;
+                const img = document.getElementById('checkout-proof-preview');
+                img.src = proofDataUrl;
+                img.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitCheckout(e, subtotal) {
+            e.preventDefault();
+            const cust = getCustomer();
+            const cart = load(KEYS.cart, []);
+            if (!cust || !cart.length) return;
+
+            const items = cart.map(c => {
+                const p = PRODUCTS.find(x => x.id === c.id);
+                return { id: p.id, name: p.name, price: p.price, qty: c.qty };
+            });
+
+            const orders = load(KEYS.orders, []);
+            orders.unshift({
+                id: 'ORD-' + Date.now().toString().slice(-6),
+                createdAt: new Date().toLocaleString('vi-VN'),
+                customerId: cust.id,
+                customerName: cust.name,
+                customerPhone: cust.phone,
+                address: document.getElementById('checkout-address').value.trim(),
+                items,
+                subtotal,
+                discountAmount: 0,
+                total: subtotal,
+                proofDataUrl,
+                status: 'pending',
+                lockedBy: null,
+                staffName: '',
+                cancelReason: ''
+            });
+            save(KEYS.orders, orders);
+            save(KEYS.cart, []);
+            proofDataUrl = '';
+            updateHeaderUI();
+            closeAppModal();
+            showToast('Đặt hàng thành công, chờ xác nhận.');
+        }
+
+        function openMyOrdersModal() {
+            const cust = getCustomer();
+            if (!cust) return;
+            const orders = load(KEYS.orders, []).filter(o => o.customerId === cust.id);
+            openAppModal('Đơn hàng của tôi', orders.length ? orders.map(o => `
+                <div class="rounded-2xl bg-pastel-cream border border-pastel-pink p-4 mb-3 text-sm">
+                    <div class="flex justify-between font-bold text-pastel-dark">
+                        <span>#${o.id}</span>
+                        <span>${o.status === 'confirmed' ? 'Đã xác nhận' : o.status === 'cancelled' ? 'Đã hủy' : 'Chờ xác nhận'}</span>
+                    </div>
+                    <div class="text-xs text-pastel-brown mt-1">${o.createdAt} — Tổng: ${vnd(o.total)}</div>
+                    ${o.cancelReason ? `<div class="text-xs text-red-600 mt-1">Lý do hủy: ${o.cancelReason}</div>` : ''}
+                </div>
+            `).join('') : '<p class="text-sm text-pastel-brown">Bạn chưa có đơn hàng nào.</p>');
+        }
+
+        /* ==================== STAFF PORTAL ==================== */
+        function openStaffLogin() {
+            openAppModal('Đăng nhập Staff Portal', `
+                <form onsubmit="submitStaffLogin(event)" class="space-y-3">
+                    <input id="s-user" required placeholder="Tên đăng nhập hoặc Họ tên" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                    <input id="s-pass" required type="password" placeholder="Mật khẩu" class="w-full px-4 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm">
+                    <button type="submit" class="w-full py-3 rounded-full bg-pastel-footer hover:bg-pastel-dark text-white text-sm font-semibold">Vào Staff Portal</button>
+                </form>
+            `);
+        }
+
+        function submitStaffLogin(e) {
+            e.preventDefault();
+            const u = norm(document.getElementById('s-user').value);
+            const p = document.getElementById('s-pass').value;
+            const acc = load(KEYS.staffAccounts, []).find(a => {
+                if (a.active === false) return false;
+                const matchUser = norm(a.username) === u;
+                const matchName = norm(a.fullName) === u;
+                return (matchUser || matchName) && String(a.password) === p;
+            });
+            if (!acc) return showToast('Sai tài khoản, mật khẩu hoặc tài khoản bị khóa.');
+            save(KEYS.sessionStaff, { id: acc.id, fullName: acc.fullName, username: acc.username, role: acc.role });
+            closeAppModal();
+            enterStaffPortal();
+            showToast('Xin chào ' + acc.fullName);
+        }
+
+        function enterStaffPortal() {
+            const staff = getStaff();
+            const accounts = load(KEYS.staffAccounts, []);
+            const valid = staff && accounts.some(a => a.id === staff.id && a.active !== false);
+            if (!valid) {
+                localStorage.removeItem(KEYS.sessionStaff);
+                backToStorefront();
+                openStaffLogin();
+                return;
+            }
+            document.getElementById('storefront-page').classList.add('hidden');
+            document.getElementById('staff-portal-page').classList.remove('hidden');
+            const badge = document.getElementById('staff-badge');
+            badge.textContent = `${staff.fullName} (${staff.role === 'master' ? 'Quản lý tổng' : 'Nhân viên'})`;
+            badge.classList.remove('hidden');
+
+            const isMaster = staff.role === 'master';
+            document.getElementById('portal-accounts-tab').classList.toggle('hidden', !isMaster);
+            document.getElementById('master-promo-box').classList.toggle('hidden', !isMaster);
+            switchStaffTab('orders');
+        }
+
+        function backToStorefront() {
+            document.getElementById('staff-portal-page').classList.add('hidden');
+            document.getElementById('storefront-page').classList.remove('hidden');
+            updateHeaderUI();
+        }
+
+        function logoutStaff() {
+            localStorage.removeItem(KEYS.sessionStaff);
+            backToStorefront();
+            showToast('Đã đăng xuất Staff Portal.');
+        }
+
+        function switchStaffTab(tab) {
+            ['orders', 'contacts', 'promos', 'accounts'].forEach(t => {
+                document.getElementById(`portal-panel-${t}`).classList.toggle('hidden', t !== tab);
+            });
+            document.querySelectorAll('.portal-tab').forEach(btn => {
+                btn.className = btn.dataset.portalTab === tab
+                    ? 'portal-tab px-4 py-2 rounded-full text-sm font-semibold bg-pastel-gold text-white'
+                    : 'portal-tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-pastel-dark border border-pastel-pink';
+            });
+            if (tab === 'orders') renderPortalOrders();
+            if (tab === 'contacts') renderPortalContacts();
+            if (tab === 'promos') renderPortalPromos();
+            if (tab === 'accounts') renderPortalAccounts();
+        }
+
+        function renderPortalOrders() {
+            const staff = getStaff();
+            const orders = load(KEYS.orders, []);
+            const confirmed = orders.filter(o => o.status === 'confirmed');
+            const myKpi = confirmed.filter(o => o.lockedBy === staff.username).length;
+            const revenue = confirmed.reduce((s, o) => s + Number(o.total || 0), 0);
+
+            document.getElementById('portal-kpi-cards').innerHTML = `
+                <div class="rounded-2xl bg-white p-4 border border-pastel-pink"><div class="text-xs text-pastel-brown">Tổng đơn</div><div class="text-2xl font-bold text-pastel-dark">${orders.length}</div></div>
+                <div class="rounded-2xl bg-white p-4 border border-pastel-pink"><div class="text-xs text-pastel-brown">Đã xác nhận</div><div class="text-2xl font-bold text-pastel-dark">${confirmed.length}</div></div>
+                <div class="rounded-2xl bg-white p-4 border border-pastel-pink"><div class="text-xs text-pastel-brown">KPI của bạn</div><div class="text-2xl font-bold text-pastel-gold">${myKpi}</div></div>
+                <div class="rounded-2xl bg-white p-4 border border-pastel-pink"><div class="text-xs text-pastel-brown">Doanh thu chốt</div><div class="text-2xl font-bold text-pastel-dark">${vnd(revenue)}</div></div>
+            `;
+
+            document.getElementById('portal-orders-list').innerHTML = orders.length ? orders.map(o => {
+                const lockedByOther = o.lockedBy && o.lockedBy !== staff.username && o.status === 'pending';
+                return `
+                    <div class="rounded-2xl bg-white p-5 border border-pastel-pink space-y-3">
+                        <div class="flex flex-wrap justify-between gap-2">
+                            <div class="font-bold text-pastel-dark">#${o.id} — ${o.customerName} (${o.customerPhone})</div>
+                            <span class="px-3 py-1 rounded-full bg-pastel-blush text-xs font-semibold text-pastel-dark">${o.status === 'confirmed' ? 'Đã xác nhận' : o.status === 'cancelled' ? 'Đã hủy' : 'Chờ xác nhận'}</span>
+                        </div>
+                        <div class="text-xs text-pastel-brown">${o.createdAt} — ${o.address} — Tổng: <strong>${vnd(o.total)}</strong></div>
+                        <div class="flex flex-wrap gap-2">
+                            ${o.status === 'pending' ? `
+                                <button type="button" ${lockedByOther ? 'disabled' : ''} onclick="confirmPortalOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold disabled:opacity-40">Xác nhận</button>
+                                <button type="button" ${lockedByOther ? 'disabled' : ''} onclick="cancelPortalOrder('${o.id}')" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-semibold disabled:opacity-40">Hủy đơn</button>
+                            ` : ''}
+                            <button type="button" onclick="openInvoiceModal('${o.id}', 'retail')" class="px-3 py-1.5 rounded-xl bg-pastel-cream border border-pastel-pink text-xs font-semibold">Hóa đơn bán lẻ</button>
+                            <button type="button" onclick="openInvoiceModal('${o.id}', 'electronic')" class="px-3 py-1.5 rounded-xl bg-pastel-cream border border-pastel-pink text-xs font-semibold">Hóa đơn điện tử</button>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<div class="rounded-2xl bg-white p-6 text-sm text-pastel-brown border border-pastel-pink">Chưa có đơn hàng nào.</div>';
+        }
+
+        function confirmPortalOrder(id) {
+            const staff = getStaff();
+            const orders = load(KEYS.orders, []);
+            const o = orders.find(x => x.id === id);
+            if (!o || o.status !== 'pending') return;
+            o.status = 'confirmed';
+            o.lockedBy = staff.username;
+            o.staffName = staff.fullName;
+            save(KEYS.orders, orders);
+            renderPortalOrders();
+            showToast('Đã xác nhận đơn và chốt KPI.');
+        }
+
+        function cancelPortalOrder(id) {
+            openAppModal('Hủy đơn hàng #' + id, `
+                <form onsubmit="submitCancelOrder(event, '${id}')" class="space-y-3">
+                    <label class="block text-xs font-semibold text-pastel-dark">Lý do hủy đơn (bắt buộc)</label>
+                    <textarea id="cancel-reason-input" required rows="3" placeholder="Ví dụ: Khách chưa chuyển khoản, hết hàng..." class="w-full px-3.5 py-2.5 rounded-xl bg-pastel-cream border border-pastel-pink text-sm"></textarea>
+                    <button type="submit" class="w-full py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">Xác nhận hủy đơn</button>
+                </form>
+            `);
+        }
+
+        function submitCancelOrder(e, id) {
+            e.preventDefault();
+            const reason = (document.getElementById('cancel-reason-input')?.value || '').trim();
+            if (!reason) return showToast('Vui lòng nhập lý do hủy.');
+            const staff = getStaff();
+            if (!staff) return openStaffLogin();
+            const orders = load(KEYS.orders, []);
+            const o = orders.find(x => x.id === id);
+            if (!o || o.status !== 'pending') return;
+            o.status = 'cancelled';
+            o.lockedBy = staff.username;
+            o.staffName = staff.fullName;
+            o.cancelReason = reason;
+            save(KEYS.orders, orders);
+            closeAppModal();
+            renderPortalOrders();
+            showToast('Đã hủy đơn.');
+        }
+
+        function renderPortalContacts() {
+            const list = load(KEYS.contacts, []);
+            document.getElementById('portal-contacts-list').innerHTML = list.length ? list.map(c => `
+                <div class="rounded-2xl bg-white p-4 border border-pastel-pink text-sm">
+                    <div class="font-bold text-pastel-dark">${c.name} (${c.contact}) — ${c.skin}</div>
+                    <div class="text-xs text-pastel-brown mt-1">${c.createdAt} — ${c.topic || 'Tư vấn chung'}</div>
+                    <p class="mt-2 text-pastel-dark">${c.message}</p>
+                </div>
+            `).join('') : '<div class="rounded-2xl bg-white p-6 text-sm text-pastel-brown border border-pastel-pink">Chưa có yêu cầu tư vấn.</div>';
+        }
+
+        function createPromo(e) {
+            e.preventDefault();
+            const staff = getStaff();
+            if (!staff || staff.role !== 'master') return;
+            const code = document.getElementById('promo-code').value.trim().toUpperCase();
+            const percent = Number(document.getElementById('promo-percent').value);
+            const audience = document.getElementById('promo-audience').value;
+            const promos = load(KEYS.promos, []);
+            if (promos.some(p => p.code === code)) return showToast('Mã đã tồn tại.');
+            promos.push({ id: 'pr-' + Date.now(), code, percent, audience, usedBy: [] });
+            save(KEYS.promos, promos);
+            e.target.reset();
+            renderPortalPromos();
+            showToast('Đã tạo mã giảm giá.');
+        }
+
+        function renderPortalPromos() {
+            const staff = getStaff();
+            const promos = load(KEYS.promos, []);
+            document.getElementById('portal-promos-list').innerHTML = promos.map(p => `
+                <div class="flex items-center justify-between rounded-2xl bg-white p-4 border border-pastel-pink text-sm">
+                    <div><strong>${p.code}</strong> — Giảm ${p.percent}% <span class="text-xs text-pastel-brown">(${p.audience === 'staff' ? 'Nhân viên, 1 lần/NV' : 'Khách hàng'})</span></div>
+                    ${staff.role === 'master' ? `<button type="button" onclick="deletePromo('${p.id}')" class="text-xs font-semibold text-red-600">Xóa</button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function deletePromo(id) {
+            save(KEYS.promos, load(KEYS.promos, []).filter(p => p.id !== id));
+            renderPortalPromos();
+        }
+
+        function createStaffAccount(e) {
+            e.preventDefault();
+            const staff = getStaff();
+            if (!staff || staff.role !== 'master') return;
+            const fullName = document.getElementById('acc-fullname').value.trim();
+            const username = norm(document.getElementById('acc-username').value);
+            const password = document.getElementById('acc-password').value;
+            const role = document.getElementById('acc-role').value;
+            const accounts = load(KEYS.staffAccounts, []);
+            if (accounts.some(a => norm(a.username) === username)) return showToast('Tên đăng nhập đã tồn tại.');
+            accounts.push({ id: 'st-' + Date.now(), fullName, username, password, role, active: true });
+            save(KEYS.staffAccounts, accounts);
+            e.target.reset();
+            renderPortalAccounts();
+            showToast('Đã tạo tài khoản.');
+        }
+
+        function renderPortalAccounts() {
+            const accounts = load(KEYS.staffAccounts, []);
+            document.getElementById('portal-accounts-list').innerHTML = accounts.map(a => `
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-4 border border-pastel-pink text-sm">
+                    <div>
+                        <strong>${a.fullName}</strong> <span class="text-xs text-pastel-brown">(@${a.username} · ${a.role === 'master' ? 'Quản lý tổng' : 'Nhân viên'})</span>
+                        <span class="ml-2 text-xs ${a.active !== false ? 'text-emerald-700' : 'text-red-600'}">${a.active !== false ? 'Hoạt động' : 'Đã khóa'}</span>
+                    </div>
+                    ${a.id !== 'master-1' && a.username !== 'Phạm Minh Phú' ? `
+                        <div class="flex gap-2">
+                            <button type="button" onclick="toggleStaffLock('${a.id}')" class="px-3 py-1 rounded-xl border border-pastel-pink text-xs font-semibold">${a.active !== false ? 'Khóa' : 'Mở'}</button>
+                            <button type="button" onclick="deleteStaffAcc('${a.id}')" class="px-3 py-1 rounded-xl border border-red-200 text-xs font-semibold text-red-600">Xóa</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function toggleStaffLock(id) {
+            const accounts = load(KEYS.staffAccounts, []);
+            const acc = accounts.find(a => a.id === id);
+            if (!acc) return;
+            acc.active = acc.active === false ? true : false;
+            save(KEYS.staffAccounts, accounts);
+            renderPortalAccounts();
+        }
+
+        function deleteStaffAcc(id) {
+            save(KEYS.staffAccounts, load(KEYS.staffAccounts, []).filter(a => a.id !== id));
+            renderPortalAccounts();
+        }
+
+        function buildReceiptHTML(order, type, staffName) {
+            const isElectronic = type === 'electronic';
+            const discount = Number(order.discountAmount || 0);
+            const afterDiscount = Math.max(0, Number(order.subtotal || 0) - discount);
+            const vat = isElectronic ? Math.round(afterDiscount * 0.08) : 0;
+            const total = afterDiscount + vat;
+
+            return `
+                <div class="receipt-sheet">
+                    <div class="text-center border-b border-dashed border-pastel-pink pb-2 mb-2">
+                        <div class="text-[11px] uppercase tracking-wider text-pastel-brown">${isElectronic ? 'Hóa đơn điện tử' : 'Hóa đơn bán lẻ'}</div>
+                        <div class="font-serif font-bold text-base text-pastel-dark mt-0.5">Élanor Beauty</div>
+                    </div>
+                    <div class="receipt-row text-[11px]"><span>Ngày giờ:</span><span>${order.createdAt}</span></div>
+                    <div class="receipt-row text-[11px]"><span>Nhân viên:</span><span>${staffName}</span></div>
+                    <div class="receipt-row text-[11px] mb-2"><span>Mã đơn:</span><span>#${order.id}</span></div>
+                    <table class="w-full text-[11px] border-collapse mb-2">
+                        <thead>
+                            <tr class="border-y border-dashed border-pastel-pink">
+                                <th class="text-left py-1">Sản phẩm</th>
+                                <th class="text-center py-1 w-9">SL</th>
+                                <th class="text-right py-1">Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${order.items.map(i => `
+                                <tr class="border-b border-dashed border-pastel-blush">
+                                    <td class="py-1 pr-1">${i.name}</td>
+                                    <td class="py-1 text-center">${i.qty}</td>
+                                    <td class="py-1 text-right">${vnd(i.price * i.qty)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <div class="receipt-row"><span>Tạm tính</span><span>${vnd(order.subtotal)}</span></div>
+                    <div class="receipt-row"><span>Chiết khấu</span><span>-${vnd(discount)}</span></div>
+                    ${isElectronic ? `<div class="receipt-row"><span>Thuế VAT (8%)</span><span>${vnd(vat)}</span></div>` : ''}
+                    <div class="receipt-row font-bold text-sm border-t border-pastel-dark mt-2 pt-2">
+                        <span>Tổng thanh toán</span><span>${vnd(total)}</span>
+                    </div>
+                    <div class="text-center text-[11px] text-pastel-brown mt-3">
+                        Cảm ơn quý khách đã mua và sử dụng sản phẩm của Élanor Beauty
+                    </div>
+                </div>
+            `;
+        }
+
+        function openInvoiceModal(orderId, type) {
+            const order = load(KEYS.orders, []).find(o => o.id === orderId);
+            if (!order) return;
+            const staff = getStaff();
+
+            openAppModal(type === 'electronic' ? 'Hóa đơn điện tử' : 'Hóa đơn bán lẻ', `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-2">
+                        <input id="inv-promo" placeholder="Mã giảm giá" class="flex-1 min-w-[120px] px-3 py-2 rounded-xl bg-pastel-cream border border-pastel-pink text-xs uppercase">
+                        <input id="inv-pass" type="password" placeholder="MK NV (nếu mã NV)" class="w-40 px-3 py-2 rounded-xl bg-pastel-cream border border-pastel-pink text-xs">
+                        <button type="button" onclick="applyInvoicePromo('${order.id}', '${type}')" class="px-3 py-2 rounded-xl bg-pastel-footer text-white text-xs font-semibold">Áp dụng</button>
+                    </div>
+                    ${buildReceiptHTML(order, type, staff?.fullName || order.staffName || 'Hệ thống')}
+                    <button type="button" onclick="printReceipt('${order.id}', '${type}')" class="w-full py-3 rounded-full bg-pastel-gold hover:bg-pastel-goldHover text-white text-sm font-semibold">In hóa đơn</button>
+                </div>
+            `);
+        }
+
+        function applyInvoicePromo(orderId, type) {
+            const code = (document.getElementById('inv-promo')?.value || '').trim().toUpperCase();
+            const pass = document.getElementById('inv-pass')?.value || '';
+            const staff = getStaff();
+            const promos = load(KEYS.promos, []);
+            const promo = promos.find(p => p.code === code);
+            if (!promo) return showToast('Mã giảm giá không hợp lệ.');
+
+            if (promo.audience === 'staff') {
+                const acc = load(KEYS.staffAccounts, []).find(a => a.username === staff.username);
+                if (!acc || acc.password !== pass) return showToast('Sai mật khẩu tài khoản nhân viên.');
+                promo.usedBy = Array.isArray(promo.usedBy) ? promo.usedBy : [];
+                if (promo.usedBy.includes(staff.username)) return showToast('Mỗi nhân viên chỉ dùng mã này 1 lần.');
+                promo.usedBy.push(staff.username);
+                save(KEYS.promos, promos);
+            }
+
+            const orders = load(KEYS.orders, []);
+            const order = orders.find(o => o.id === orderId);
+            order.discountAmount = Math.round(order.subtotal * (promo.percent / 100));
+            order.total = Math.max(0, order.subtotal - order.discountAmount);
+            save(KEYS.orders, orders);
+            renderPortalOrders();
+            openInvoiceModal(orderId, type);
+            showToast('Đã áp dụng chiết khấu.');
+        }
+
+        function printReceipt(orderId, type) {
+            const order = load(KEYS.orders, []).find(o => o.id === orderId);
+            if (!order) return;
+            const staff = getStaff();
+            const html = buildReceiptHTML(order, type, staff?.fullName || order.staffName || 'Hệ thống');
+
+            const printArea = document.getElementById('invoice-print-area');
+            printArea.innerHTML = html;
+            printArea.classList.remove('hidden');
+
+            const win = window.open('', '_blank', 'width=420,height=680');
+            if (win) {
+                win.document.write(`
+                    <!DOCTYPE html><html><head><title>Hóa đơn</title>
+                    <style>
+                        body { margin: 0; padding: 8px; font-family: Inter, sans-serif; }
+                        .receipt-sheet { max-width: 340px; width: 100%; margin: 0 auto; font-size: 12px; }
+                        .receipt-row { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
+                        table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+                        th, td { padding: 4px 2px; border-bottom: 1px dashed #ccc; }
+                        @page { size: 80mm auto; margin: 4mm; }
+                    </style></head><body>${html}</body></html>
+                `);
+                win.document.close();
+                win.focus();
+                win.print();
+                win.close();
+            } else {
+                window.print();
+            }
+            printArea.classList.add('hidden');
+        }
+
+        seedData();
+        setupCategoryFilters();
+        setupSkinButtons();
+        renderProducts();
+        renderBlog();
+        setupContactForm();
+        updateHeaderUI();
+        const savedStaff = getStaff();
+        if (savedStaff) {
+            const ok = load(KEYS.staffAccounts, []).some(a => a.id === savedStaff.id && a.active !== false);
+            if (ok) enterStaffPortal();
+            else localStorage.removeItem(KEYS.sessionStaff);
+        }
+    </script>
+</body>
+</html>
